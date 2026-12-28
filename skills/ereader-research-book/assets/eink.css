@@ -1,0 +1,10 @@
+/* E-ink stylesheet: load after the main stylesheet. Black on white, no colour cues. */
+body { color: #000; background: #fff; }
+a { color: #000; text-decoration: underline; }
+pre { border: 1px solid #000; padding: 0.4em; font-size: 0.75em; white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline !important; text-indent: 0 !important; padding-left: 0 !important; }
+code .kw, code .cf { font-weight: bold; }
+blockquote { margin: 0.8em 0; padding: 0.2em 0 0.2em 0.8em; border-left: 3px solid #000; }
+table { border-collapse: collapse; width: 100%; font-size: 0.82em; }
+th, td { border: 1px solid #000; padding: 0.25em 0.35em; vertical-align: top; text-align: left; }
+img { max-width: 100%; height: auto; }

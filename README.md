@@ -1,0 +1,28 @@
+# Skills
+
+Reusable instructions I use with Claude, in the open [Agent Skills](https://agentskills.io) format: one folder per skill, each with a `SKILL.md` and any files it needs.
+
+<!-- skills:start -->
+| Skill | What it does |
+| --- | --- |
+| [`ereader-research-book`](skills/ereader-research-book) | Research a topic and build an offline e-reader book (e-ink EPUB, colour EPUB, PDF) that explains the main sources with worked examples, diagrams and tested code. |
+<!-- skills:end -->
+
+## Using a skill
+
+- **Claude (web, desktop, mobile):** zip the skill's folder so the folder itself is the top level of the ZIP (or download `skill-zips` from the latest Actions run), then upload it under Customize > Skills.
+- **Claude Code:** link the folder into your personal skills directory:
+
+  ```bash
+  ln -s "$PWD/skills/ereader-research-book" ~/.claude/skills/ereader-research-book
+  ```
+
+## Adding a skill
+
+1. Create `skills/<name>/SKILL.md` with `name` (same as the folder) and a one-sentence `description` in the frontmatter.
+2. Put supporting files next to it (`assets/`, `scripts/`) and mention each one in `SKILL.md` where it is used.
+3. Push. A GitHub Action rebuilds `skills.json` and the table above; a website can read `skills.json` to list the skills.
+
+## License
+
+MIT

@@ -1,0 +1,56 @@
+/* Print layout for the PDF edition (WeasyPrint). Loaded after book.css. */
+
+@page {
+  size: A4;
+  margin: 20mm 19mm 22mm 19mm;
+  @top-right { content: string(chapter); font: 8pt Helvetica, Arial, sans-serif; color: #8a8984; }
+  @bottom-center { content: counter(page); font: 9pt Helvetica, Arial, sans-serif; color: #8a8984; }
+}
+@page cover { margin: 0; @top-right { content: none; } @bottom-center { content: none; } }
+@page front { @top-right { content: none; } @bottom-center { content: none; } }
+
+html { background: #ffffff; font-size: 10.5pt; line-height: 1.5; }
+body { max-width: none !important; margin: 0 !important; padding: 0 !important; hyphens: auto; }
+
+/* Cover, title page, contents */
+div.cover { page: cover; width: 210mm; height: 297mm; background: #fdfdfd; text-align: center; }
+div.cover img { height: 297mm; width: auto; max-width: none; }
+header#title-block-header { page: front; break-before: page; text-align: center; padding-top: 80mm; }
+header#title-block-header h1.title { break-before: avoid; font-size: 28pt; margin: 0 0 6mm 0; string-set: chapter ""; }
+header#title-block-header .subtitle { font-size: 13pt; color: #52514e; }
+header#title-block-header .date { margin-top: 10mm; color: #8a8984; }
+nav#TOC { page: front; break-before: page; }
+nav#TOC::before { content: "Contents"; display: block; font: bold 20pt Helvetica, Arial, sans-serif; margin-bottom: 6mm; }
+nav#TOC ul { list-style: none; margin: 0; padding: 0; }
+nav#TOC > ul > li { margin-top: 2.2mm; font-weight: bold; font-family: Helvetica, Arial, sans-serif; font-size: 10pt; }
+nav#TOC > ul > li > ul > li { margin: 0.6mm 0 0 6mm; font-weight: normal; font-family: Georgia, serif; font-size: 9.5pt; }
+nav#TOC a { color: #1a1a1a; }
+nav#TOC a::after { content: leader(". ") target-counter(attr(href), page); color: #52514e; font-weight: normal; }
+
+/* Chapters */
+h1 { break-before: page; margin-top: 0; padding-top: 6mm; font-size: 22pt; string-set: chapter content(text); }
+h1.part { margin-top: 90mm; font-size: 26pt; text-align: center; color: #2a78d6; string-set: chapter ""; }
+h2 { font-size: 14pt; margin-top: 8mm; }
+h3 { font-size: 11.5pt; }
+h1, h2, h3, h4 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+
+/* Code */
+pre, div.sourceCode { break-inside: auto; }
+pre { font-size: 8.4pt; line-height: 1.38; padding: 2.5mm 3mm; }
+pre code, div.sourceCode pre code { font-size: 1em; }
+p code, li code, td code { font-size: 0.86em; }
+
+/* Figures and tables */
+figure { break-inside: avoid; margin: 5mm 0; }
+figure img { max-height: 190mm; width: auto; max-width: 100%; }
+table { font-size: 9pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+
+a, a:visited { color: #1f5fa8; }
+
+/* Pandoc's hanging indent for wrapped code lines shifts every line in WeasyPrint; keep lines flush left. */
+pre > code.sourceCode > span { display: inline !important; text-indent: 0 !important; padding-left: 0 !important; }
+pre, code, header#title-block-header, nav#TOC { hyphens: none; }
+header#title-block-header h1.title { text-align: center; }

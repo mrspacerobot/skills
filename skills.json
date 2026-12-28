@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "ereader-research-book",
+      "description": "Research a topic and build an offline e-reader book (e-ink EPUB, colour EPUB, PDF) that explains the main sources with worked examples, diagrams and tested code.",
+      "path": "skills/ereader-research-book",
+      "files": [
+        "assets/eink.css",
+        "assets/print.css"
+      ]
+    }
+  ]
+}
