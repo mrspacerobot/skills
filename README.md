@@ -6,6 +6,9 @@ Reusable instructions I use with Claude, in the open [Agent Skills](https://agen
 | Skill | What it does |
 | --- | --- |
 | [`ereader-research-book`](skills/ereader-research-book) | Research a topic and build an offline e-reader book (e-ink EPUB, colour EPUB, PDF) that explains the main sources with worked examples, diagrams and tested code. |
+| [`review-code`](skills/review-code) | Review a diff, branch or pull request the way the owner does, and answer the owner's review comments. Use when asked for a code review, before opening a pull request, or when addressing review comments. |
+| [`start-project`](skills/start-project) | Set up a new or nearly empty repository with the shared coding and review skills, an AGENTS.md, a pull request template and CI for its language. Use when starting a project or when asked to bring an existing one up to this standard. |
+| [`write-code`](skills/write-code) | How code, tests, commits and pull requests should be written. Use before writing or changing code, and when briefing another agent to do so. |
 <!-- skills:end -->
 
 ## Using a skill

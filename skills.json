@@ -8,6 +8,30 @@
         "assets/eink.css",
         "assets/print.css"
       ]
+    },
+    {
+      "name": "review-code",
+      "description": "Review a diff, branch or pull request the way the owner does, and answer the owner's review comments. Use when asked for a code review, before opening a pull request, or when addressing review comments.",
+      "path": "skills/review-code",
+      "files": []
+    },
+    {
+      "name": "start-project",
+      "description": "Set up a new or nearly empty repository with the shared coding and review skills, an AGENTS.md, a pull request template and CI for its language. Use when starting a project or when asked to bring an existing one up to this standard.",
+      "path": "skills/start-project",
+      "files": [
+        "assets/AGENTS.md",
+        "assets/ci-rust.yml",
+        "assets/pull_request_template.md"
+      ]
+    },
+    {
+      "name": "write-code",
+      "description": "How code, tests, commits and pull requests should be written. Use before writing or changing code, and when briefing another agent to do so.",
+      "path": "skills/write-code",
+      "files": [
+        "rust.md"
+      ]
     }
   ]
 }
