@@ -11,7 +11,20 @@ Reusable instructions I use with Claude, in the open [Agent Skills](https://agen
 ## Using a skill
 
 - **Claude (web, desktop, mobile):** zip the skill's folder so the folder itself is the top level of the ZIP (or download `skill-zips` from the latest Actions run), then upload it under Customize > Skills.
-- **Claude Code:** link the folder into your personal skills directory:
+- **A project (Claude Code and Codex):** run this in the project, then commit the files it adds. Agents in the cloud only see committed files.
+
+  ```bash
+  npx skills add mrspacerobot/skills --skill write-code --skill review-code -a claude-code -a codex
+  ```
+
+  `npx skills update` fetches newer versions later; nothing changes by itself.
+- **A new project:** start it with the `start-project` skill, without installing it first:
+
+  ```bash
+  npx skills use mrspacerobot/skills@start-project --agent claude-code
+  ```
+
+- **Claude Code, for every project on one computer:** link the folder into your personal skills directory:
 
   ```bash
   ln -s "$PWD/skills/ereader-research-book" ~/.claude/skills/ereader-research-book
